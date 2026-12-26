@@ -1,0 +1,204 @@
+:root {
+  color-scheme: light dark;
+  --wall: light-dark(#e6ebea, #121a1b);
+  --surface: light-dark(#f8faf9, #1b2526);
+  --ink: light-dark(#14211f, #e8efed);
+  --muted: light-dark(#52625f, #9db0ac);
+  --line: light-dark(#c7d1ce, #334143);
+  --teal: light-dark(#0b5d5b, #64c7bf);
+  --on-teal: light-dark(#ffffff, #08201f);
+  --good: light-dark(#008878, #2fa59c);
+  --bad: light-dark(#c02a2a, #ef6a62);
+  --off: light-dark(#7a8985, #71827f);
+  /* DIN is the lettering used on door and safety signs. */
+  --sign: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
+  --body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--wall);
+  color: var(--ink);
+  font: 16px/1.5 var(--body);
+}
+
+h1, h2 { font-family: var(--sign); line-height: 1.1; }
+button, input { font: inherit; color: inherit; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+/* ---------- Buttons and messages ---------- */
+.btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { border-color: currentColor; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--teal); border-color: var(--teal); color: var(--on-teal); }
+.btn-danger { color: var(--bad); }
+.btn-quiet { background: none; }
+
+.note { padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.note-bad { border-color: var(--bad); color: var(--bad); }
+
+/* ---------- Page ---------- */
+.page { max-width: 1040px; margin: 0 auto; padding: 20px 24px 64px; }
+.page > .note { margin-bottom: 16px; }
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 20px;
+}
+.topbar h1 { font-size: 1.375rem; }
+.account { display: flex; align-items: center; gap: 16px; }
+
+/* ---------- Door ---------- */
+.door-section {
+  --state: var(--ink);
+  display: grid;
+  grid-template-columns: minmax(200px, 300px) 1fr;
+  align-items: center;
+  gap: 24px 64px;
+  padding: 36px 48px 0;
+  background: var(--surface);
+  border-radius: 10px 10px 0 0;
+}
+.door-section[data-state="OPEN"] { --state: var(--good); }
+.door-section[data-state="LOCKDOWN"] { --state: var(--bad); }
+.door-section[data-state="OFFLINE"] { --state: var(--muted); }
+
+.door-info { padding-bottom: 36px; }
+.door-name { color: var(--muted); font-family: var(--sign); font-size: 1.125rem; }
+.door-state {
+  margin-bottom: 8px;
+  color: var(--state);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  letter-spacing: -0.02em;
+}
+.controls { margin-top: 28px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.feedback { min-height: 1.5em; margin-top: 12px; color: var(--muted); }
+.feedback-bad { color: var(--bad); }
+
+.door { display: block; width: 100%; }
+.door-floor { stroke: var(--line); stroke-width: 3; }
+.door-frame { fill: var(--line); }
+.door-gap { fill: light-dark(#fff3c9, #e9d58c); }
+.door-leaf { transform-origin: 48px 158px; transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.door-panel { fill: light-dark(#0b5d5b, #1f6f6b); transition: fill 0.3s; }
+.door-window { fill: light-dark(#bfe0dc, #9accc6); }
+.door-plate { fill: #d5dddb; }
+.door-handle { stroke: #d5dddb; stroke-width: 6; stroke-linecap: round; }
+.door-bar { stroke: var(--bad); stroke-width: 12; stroke-linecap: round; opacity: 0; transition: opacity 0.3s; }
+.reader { fill: #1d2b2a; stroke: var(--line); }
+.reader-light { fill: #64c7bf; }
+.reader-wave { fill: none; stroke: #9db0ac; stroke-width: 2; stroke-linecap: round; }
+
+.door[data-state="OPEN"] .door-leaf { transform: skewY(7deg) scaleX(0.42); }
+.door[data-state="OPEN"] .reader-light { fill: #4fd37f; }
+.door[data-state="LOCKDOWN"] .door-bar { opacity: 1; }
+.door[data-state="LOCKDOWN"] .reader-light { fill: #ff6b62; }
+.door[data-state="OFFLINE"] .door-panel { fill: var(--off); }
+.door[data-state="OFFLINE"] .door-window { fill: var(--line); }
+.door[data-state="OFFLINE"] .reader-light { fill: #5d6d6a; }
+
+/* ---------- Totals ---------- */
+.totals {
+  padding: 24px 48px 28px;
+  background: var(--surface);
+  border-top: 3px solid var(--line);
+  border-radius: 0 0 10px 10px;
+}
+.totals dl { display: flex; flex-wrap: wrap; gap: 12px 56px; }
+.totals dt { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.totals dd { font: 600 2rem/1.1 var(--sign); }
+.key { width: 10px; height: 10px; border-radius: 2px; }
+.key-good { background: var(--good); }
+.key-bad { background: var(--bad); }
+.share { display: flex; gap: 2px; height: 8px; margin-top: 18px; }
+.share span { flex-basis: 0; min-width: 4px; }
+.share span:first-child { border-radius: 4px 0 0 4px; }
+.share span:last-child { border-radius: 0 4px 4px 0; }
+.share span:only-child { border-radius: 4px; }
+
+/* ---------- Log ---------- */
+.log { margin-top: 40px; }
+.log-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.log-head h2 { font-size: 1.5rem; }
+.filters { display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.filters button { min-height: 40px; padding: 4px 14px; border: 0; background: none; cursor: pointer; }
+.filters button + button { border-left: 1px solid var(--line); }
+.filters button:hover { background: var(--surface); }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--wall); }
+.filters button:focus-visible { outline-offset: -3px; }
+.empty { padding: 32px 0; }
+
+table { width: 100%; margin: 12px 0; border-collapse: collapse; table-layout: fixed; }
+th { text-align: left; font-weight: 600; color: var(--muted); }
+th, td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+th.day { padding-top: 24px; color: var(--ink); font-family: var(--sign); font-size: 1.125rem; }
+.num { font-variant-numeric: tabular-nums; }
+.uid { font-family: Consolas, ui-monospace, monospace; overflow-wrap: anywhere; }
+.result { display: inline-flex; align-items: center; gap: 8px; }
+.result svg { width: 16px; flex: none; fill: none; stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
+.good { stroke: var(--good); }
+.bad { stroke: var(--bad); }
+
+/* ---------- Login ---------- */
+.login { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.login-art { display: grid; place-items: end center; padding: 48px 48px 0; }
+.login-art .door { max-width: 440px; margin-bottom: 12vh; }
+.login-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: 48px clamp(24px, 7vw, 112px);
+  background: var(--surface);
+}
+.login-form h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.login-form label { display: grid; gap: 6px; font-weight: 600; }
+.login-form input {
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--off);
+  border-radius: 6px;
+  background: var(--wall);
+  font-weight: 400;
+}
+
+@media (max-width: 720px) {
+  .page { padding: 16px 16px 48px; }
+  .door-section { grid-template-columns: 1fr; padding: 24px 20px 0; gap: 16px; }
+  .door-section .door { max-width: 190px; margin: 0 auto; }
+  .door-info { padding-bottom: 20px; }
+  .totals { padding: 20px; }
+  .totals dl { justify-content: space-between; gap: 12px 8px; }
+  .totals dt { gap: 6px; font-size: 0.875rem; }
+  .buttons .btn { flex: 1 1 130px; padding: 8px 10px; }
+  .account { flex: 1 0 100%; justify-content: space-between; }
+  th, td { padding-right: 6px; font-size: 0.9375rem; }
+  thead th:last-child { width: 39%; }
+  .filters { width: 100%; }
+  .filters button { flex: 1; padding: 4px 6px; }
+  .login { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .login-art { padding: 32px 0 0; }
+  .login-art .door { max-width: 170px; margin: 0; }
+  .login-form { justify-content: flex-start; padding: 32px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

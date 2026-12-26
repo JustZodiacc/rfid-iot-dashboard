@@ -1,0 +1,13 @@
+# Private settings and local data
+ESP32_Code/secrets.h
+*.db
+.env
+.env.*
+
+# Python
+.venv/
+__pycache__/
+
+# Node
+node_modules/
+dist/
